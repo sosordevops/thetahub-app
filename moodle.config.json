@@ -1,5 +1,5 @@
 {
-    "app_id": "com.moodle.thetahubmobile",
+    "app_id": "com.sosor.thetaapp",
     "appname": "Theta Hub Mobile",
     "versioncode": 52100,
     "versionname": "5.2.1",
@@ -61,9 +61,9 @@
     "onlyallowlistedsites": false,
     "forcedefaultlanguage": false,
     "privacypolicy": "https://moodle.net/moodle-app-privacy/",
-    "notificoncolor": "#f98012",
+    "notificoncolor": "#007a52",
     "enableanalytics": false,
-    "forceColorScheme": "",
+    "forceColorScheme": "light",
     "forceLoginLogo": false,
     "showTopLogo": "hidden",
     "ioswebviewscheme": "moodleappfs",
