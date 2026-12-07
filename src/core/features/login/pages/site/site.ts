@@ -150,7 +150,7 @@ export default class CoreLoginSitePage implements OnInit {
         const availableSites = await CoreLoginHelper.getAvailableSites();
         this.fixedSites = this.extendCoreLoginSiteInfo(<CoreLoginSiteInfoExtended[]> availableSites);
 
-        //redirect automatically to our set company url
+        // Redirect automatically to our configured company URL.
         if (this.fixedSites.length === 1) {
             this.connect(this.fixedSites[0].url);
         }
