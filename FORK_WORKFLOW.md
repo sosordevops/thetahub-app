@@ -5,7 +5,7 @@ This repository is a fork of [`moodlehq/moodleapp`](https://github.com/moodlehq/
 Upstream updates are merged into `latest` regularly.
 
 ```
-moodlehq/moodleapp:latest ──merge──► sosordevops/thetahub-app:latest ◄──PR── CU-<taskId>_<slug>
+moodlehq/moodleapp:latest ──merge──► sosordevops/thetahub-app:latest ◄──PR── CU-<taskId>-<slug>
 ```
 
 ## Branch model
@@ -15,7 +15,7 @@ moodlehq/moodleapp:latest ──merge──► sosordevops/thetahub-app:latest �
 | `origin/latest` | Integration branch. All task PRs target it. |
 | `upstream/latest` | Read-only reference to Moodle's latest stable release. Never push here. |
 | `main` | Unused. Do not merge it. |
-| `CU-<taskId>_<slug>` | One ClickUp task. Always created from `latest`. |
+| `CU-<taskId>-<slug>` | One ClickUp task. Always created from `latest`. |
 
 ## One-time setup
 
@@ -84,13 +84,13 @@ npm ci
 git switch latest
 git pull --ff-only origin latest
 
-git switch -c CU-<taskId>_<slug>
+git switch -c CU-<taskId>-<slug>
 
 # ... do the work ...
 git add -A
 git commit -m "CU-<taskId> Short description"
 
-git push -u origin CU-<taskId>_<slug>
+git push -u origin CU-<taskId>-<slug>
 ```
 
 Open the PR **inside the fork**, targeting `latest`:
@@ -99,7 +99,7 @@ Open the PR **inside the fork**, targeting `latest`:
 gh pr create \
   --repo sosordevops/thetahub-app \
   --base latest \
-  --head CU-<taskId>_<slug> \
+  --head CU-<taskId>-<slug> \
   --title "CU-<taskId> Short description" \
   --body "ClickUp: <link>"
 ```
@@ -107,7 +107,7 @@ gh pr create \
 The equivalent direct URL is:
 
 ```text
-https://github.com/sosordevops/thetahub-app/compare/latest...CU-<taskId>_<slug>
+https://github.com/sosordevops/thetahub-app/compare/latest...CU-<taskId>-<slug>
 ```
 
 ### Important: never target the upstream repository
@@ -129,7 +129,7 @@ gh pr merge <number> --repo sosordevops/thetahub-app --squash --delete-branch
 
 git switch latest
 git pull --ff-only origin latest
-git branch -d CU-<taskId>_<slug>
+git branch -d CU-<taskId>-<slug>
 ```
 
 The squash commit message defaults to the PR title, so always keep the
@@ -144,7 +144,7 @@ git pull --ff-only origin latest
 git merge --no-ff upstream/latest
 git push origin latest
 
-git switch CU-<taskId>_<slug>
+git switch CU-<taskId>-<slug>
 git rebase latest
 git push --force-with-lease
 ```
