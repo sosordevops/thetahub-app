@@ -1,2 +1,4 @@
 * text=auto
 *.ts eol=lf
+*.sh eol=lf
+.githooks/* eol=lf
