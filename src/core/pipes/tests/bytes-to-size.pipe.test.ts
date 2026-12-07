@@ -33,7 +33,8 @@ describe('CoreBytesToSizePipe', () => {
 
         expect(pipe.transform(500)).toContain('bytes');
 
-        await useTranslations('af');
-        expect(pipe.transform(500)).toContain('grepe');
+        // French is one of the languages enabled in moodle.config.json.
+        await useTranslations('fr');
+        expect(pipe.transform(500)).toContain('octets');
     });
 });

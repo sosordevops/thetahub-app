@@ -238,6 +238,21 @@ Notes:
   the offending text is removed.
 - The hook failure message lists the matching lines. Remove them and retry.
 
+## Fork-specific divergences (check these during upstream merges)
+
+- `moodle.config.json`: language list trimmed to `de`, `el`, `en`, `es`, `fr`,
+  `it`, `ja`, `ko`, `ru`, `zh-cn`.
+- `src/core/pipes/tests/bytes-to-size.pipe.test.ts`: asserts the French unit
+  (`octets`) instead of Afrikaans, because Afrikaans is not in the enabled list.
+- `.github/workflows/testing.yml`: `npx gulp` backported from upstream `main`
+  (the `latest` line still uses the bare command).
+- `config.xml`, `moodle.config.json`, branding assets, login pages and theme SCSS:
+  ThetaHub customisation.
+- Attribution guard: `CLAUDE.md`, `scripts/check-ai-attribution.sh`, `.githooks/`,
+  `.github/workflows/no-ai-attribution.yml`.
+- `package.json` and `cordova-plugin-moodleapp/package.json`: `cordova-android`
+  15.1.0 and Windows script fixes (verify during upstream upgrades).
+
 ## Troubleshooting
 
 - **PR was created in `moodlehq/moodleapp`**: close it and recreate it with
